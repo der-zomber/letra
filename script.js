@@ -291,4 +291,3 @@ lightboxOverlay.addEventListener("click", (e) => {
 // Initialize
 sprinkleStrawberries();
 populateLetter();
-populateLetter();
