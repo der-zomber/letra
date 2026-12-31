@@ -709,23 +709,32 @@ body {
 
 /* Lined Paper Paragraphs */
 .letter-body {
+	--line-h: 2.15rem;
+
 	font-family: "Caveat", cursive;
 	font-size: 1.48rem;
-	line-height: 2.15rem;
+	line-height: var(--line-h);
 	color: var(--ink-color);
-	background: repeating-linear-gradient( to bottom, transparent 0 calc(2.15rem - 1px), rgba(244, 182, 206, 0.45) calc(2.15rem - 1px) 2.15rem );
-	padding: 0.2rem 0.4rem 0.6rem;
+
+	background-image: repeating-linear-gradient(
+		to bottom,
+		transparent 0 calc(var(--line-h) - 1px),
+		rgba(244, 182, 206, 0.45) calc(var(--line-h) - 1px) var(--line-h)
+	);
+	background-size: 100% var(--line-h);
+	background-origin: content-box;
+	padding: 0 0.4rem;
 }
 
-	.letter-body p {
-		margin-bottom: 1.1rem;
-	}
+.letter-body p {
+	margin: 0 0 var(--line-h) 0;
+	/* Optional: if Caveat sits slightly high/low on iOS or Android, tweak this between 0px and 4px */
+	padding-top: 2px;
+}
 
-		.letter-body p:last-child {
-			margin-bottom: 0;
-		}
-
-.letter-footer {
+.letter-body p:last-child {
+	margin-bottom: 0;
+}.letter-footer {
 	display: flex;
 	justify-content: center;
 	margin-top: 1.6rem;
