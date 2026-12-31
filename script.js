@@ -32,7 +32,7 @@ const LETTER_CONFIG = {
     "Again, I'm really thankful for everything you've done for me, for every detail, for listening to me, and for staying even though my life was a complete mess. You saved me from the disaster that was consuming me, and somewhere along the way, I fell for you. I fell for the way you put your finger on your chin when you're thinking, for how you can put on a serious face in 0.2 seconds, for the way you see the world, for your laugh, for your smile, for the way you dance, for the way you don't give up, for how funny, random, mature, strong, and accepting you are, for everything that makes you, you. And you have no idea how scary and incredible this journey has been.",
     "Nowadays, another wish of mine is that you want to stay, that you don't get tired or bored of me, that you don't get scared by my intensity, and that you don't fear being with me (might of been more than one wish but you get the point :p). On my end, all I can offer is to keep wanting to learn about you, what you like, what you don't like, how you want to be approached on a bad day, how you'd like to be loved, and to always be someone you can lean on or ask for help.",
     "You have eyes and a smile that I'll never get tired of looking at.",
-    "Happy early New Year, Val 🍓 — Juan"
+    "Happy New Year's Eve Val 🍓 — Juan :P"
   ]
 };
 
