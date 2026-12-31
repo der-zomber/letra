@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>A Sweet Little Letter For You</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Quicksand:wght@400;500;600&display=swap"
+          rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+    <!-- Sprinkled strawberries background layer (populated by script.js) -->
+    <div id="strawberry-field" class="strawberry-field" aria-hidden="true"></div>
+
+    <!-- Main Stage -->
+    <main class="stage">
+        <p id="stage-hint" class="stage-hint">Tap the gift box to untie the ribbon</p>
+
+        <!-- Keepsake Box + Floral Wreath -->
+        <div class="box-wrapper" id="box-wrapper">
+            <!-- Surrounding Flowers: Baby's Breath, Cornelia Pink Roses & Lilies -->
+            <svg class="floral-wreath"
+                 viewBox="0 0 600 600"
+                 fill="none"
+                 xmlns="http://www.w3.org/2000/svg"
+                 aria-hidden="true">
+                <defs>
+                    <!-- Lily Petal Gradient -->
+                    <linearGradient id="lilyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#ffffff" />
+                        <stop offset="55%" stop-color="#ffe1ec" />
+                        <stop offset="100%" stop-color="#f7a8c4" />
+                    </linearGradient>
+                    <!-- Cornelia Pink Rose Gradient -->
+                    <radialGradient id="corneliaGrad" cx="45%" cy="40%" r="60%">
+                        <stop offset="0%" stop-color="#ffd9c9" />
+                        <stop offset="45%" stop-color="#f9a7bd" />
+                        <stop offset="100%" stop-color="#e4789c" />
+                    </radialGradient>
+                    <!-- Leaf Gradient -->
+                    <linearGradient id="leafGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#b7d8b5" />
+                        <stop offset="100%" stop-color="#7fa984" />
+                    </linearGradient>
+
+                    <!-- Reusable Lily -->
+                    <g id="lily">
+                        <g transform="rotate(0)">
+                            <path d="M0,0 C-14,-22 -12,-52 0,-66 C12,-52 14,-22 0,0Z" fill="url(#lilyGrad)" stroke="#f29cb9" stroke-width="1" />
+                            <path d="M0,-6 L0,-46" stroke="#f3a6c0" stroke-width="1" stroke-linecap="round" opacity="0.6" />
+                        </g>
+                        <g transform="rotate(60)">
+                            <path d="M0,0 C-14,-22 -12,-52 0,-66 C12,-52 14,-22 0,0Z" fill="url(#lilyGrad)" stroke="#f29cb9" stroke-width="1" />
+                        </g>
+                        <g transform="rotate(120)">
+                            <path d="M0,0 C-14,-22 -12,-52 0,-66 C12,-52 14,-22 0,0Z" fill="url(#lilyGrad)" stroke="#f29cb9" stroke-width="1" />
+                        </g>
+                        <g transform="rotate(180)">
+                            <path d="M0,0 C-14,-22 -12,-52 0,-66 C12,-52 14,-22 0,0Z" fill="url(#lilyGrad)" stroke="#f29cb9" stroke-width="1" />
+                        </g>
+                        <g transform="rotate(240)">
+                            <path d="M0,0 C-14,-22 -12,-52 0,-66 C12,-52 14,-22 0,0Z" fill="url(#lilyGrad)" stroke="#f29cb9" stroke-width="1" />
+                        </g>
+                        <g transform="rotate(300)">
+                            <path d="M0,0 C-14,-22 -12,-52 0,-66 C12,-52 14,-22 0,0Z" fill="url(#lilyGrad)" stroke="#f29cb9" stroke-width="1" />
+                        </g>
+                        <!-- Lily Stamens -->
+                        <g stroke="#d88da3" stroke-width="1.2" stroke-linecap="round">
+                            <line x1="0" y1="0" x2="-12" y2="-16" />
+                            <line x1="0" y1="0" x2="12" y2="-15" />
+                            <line x1="0" y1="0" x2="0" y2="-20" />
+                            <line x1="0" y1="0" x2="-14" y2="8" />
+                            <line x1="0" y1="0" x2="14" y2="9" />
+                        </g>
+                        <circle cx="-12" cy="-16" r="2.6" fill="#f2b857" />
+                        <circle cx="12" cy="-15" r="2.6" fill="#f2b857" />
+                        <circle cx="0" cy="-20" r="2.6" fill="#f2b857" />
+                        <circle cx="-14" cy="8" r="2.6" fill="#f2b857" />
+                        <circle cx="14" cy="9" r="2.6" fill="#f2b857" />
+                        <circle cx="0" cy="0" r="4.5" fill="#fff7e2" />
+                    </g>
+
+                    <!-- Reusable Cornelia Pink Rose -->
+                    <g id="cornelia-rose">
+                        <circle cx="-13" cy="-8" r="15" fill="url(#corneliaGrad)" />
+                        <circle cx="13" cy="-8" r="15" fill="url(#corneliaGrad)" />
+                        <circle cx="-11" cy="11" r="15" fill="url(#corneliaGrad)" />
+                        <circle cx="11" cy="11" r="15" fill="url(#corneliaGrad)" />
+                        <circle cx="0" cy="-14" r="15" fill="url(#corneliaGrad)" />
+                        <circle cx="0" cy="14" r="14" fill="url(#corneliaGrad)" />
+                        <circle cx="0" cy="0" r="15" fill="#ffb8cd" />
+                        <path d="M-9,-3 C-5,-11 6,-11 9,-3 C11,4 4,10 -2,8 C-7,7 -8,1 -4,-2 C0,-5 5,-2 3,2"
+                              stroke="#fff0f5" stroke-width="1.8" fill="none" stroke-linecap="round" opacity="0.85" />
+                        <circle cx="0" cy="0" r="4" fill="#ffe6c7" />
+                    </g>
+
+                    <!-- Reusable Baby's Breath Sprig -->
+                    <g id="babys-breath">
+                        <path d="M0,45 Q-8,20 -22,-5 M0,45 Q6,18 22,-8 M0,45 Q0,15 2,-22 M-10,18 Q-24,14 -32,6 M10,15 Q24,10 30,2"
+                              stroke="#97b79a" stroke-width="1.6" stroke-linecap="round" fill="none" />
+                        <g fill="#ffffff" stroke="#ffd8e6" stroke-width="0.9">
+                            <circle cx="-22" cy="-5" r="5" />
+                            <circle cx="-16" cy="-12" r="3.8" />
+                            <circle cx="22" cy="-8" r="5" />
+                            <circle cx="15" cy="-15" r="3.5" />
+                            <circle cx="2" cy="-22" r="5.5" />
+                            <circle cx="-6" cy="-26" r="3.5" />
+                            <circle cx="10" cy="-26" r="3.5" />
+                            <circle cx="-32" cy="6" r="4.5" />
+                            <circle cx="30" cy="2" r="4.5" />
+                            <circle cx="-2" cy="-6" r="4" />
+                        </g>
+                        <g fill="#fff0a8">
+                            <circle cx="-22" cy="-5" r="1.3" />
+                            <circle cx="22" cy="-8" r="1.3" />
+                            <circle cx="2" cy="-22" r="1.4" />
+                            <circle cx="-32" cy="6" r="1.2" />
+                            <circle cx="30" cy="2" r="1.2" />
+                        </g>
+                    </g>
+
+                    <!-- Soft Foliage Leaf -->
+                    <path id="leaf" d="M0,0 C-14,-18 -12,-46 0,-60 C12,-46 14,-18 0,0Z" fill="url(#leafGrad)" />
+                </defs>
+
+                <!-- Foliage Base Ring -->
+                <g opacity="0.88">
+                    <use href="#leaf" transform="translate(155,145) rotate(-48) scale(1.1)" />
+                    <use href="#leaf" transform="translate(445,145) rotate(48) scale(1.1)" />
+                    <use href="#leaf" transform="translate(115,315) rotate(-95) scale(1.05)" />
+                    <use href="#leaf" transform="translate(485,315) rotate(95) scale(1.05)" />
+                    <use href="#leaf" transform="translate(155,465) rotate(-135) scale(1.1)" />
+                    <use href="#leaf" transform="translate(445,465) rotate(135) scale(1.1)" />
+                    <use href="#leaf" transform="translate(300,105) rotate(0) scale(0.95)" />
+                    <use href="#leaf" transform="translate(300,505) rotate(180) scale(0.95)" />
+                </g>
+
+                <!-- Baby's Breath Sprigs Around the Box -->
+                <use href="#babys-breath" transform="translate(195,120) rotate(-30) scale(1.05)" />
+                <use href="#babys-breath" transform="translate(405,120) rotate(30) scale(1.05)" />
+                <use href="#babys-breath" transform="translate(105,260) rotate(-78) scale(1.05)" />
+                <use href="#babys-breath" transform="translate(495,260) rotate(78) scale(1.05)" />
+                <use href="#babys-breath" transform="translate(125,415) rotate(-125) scale(1.05)" />
+                <use href="#babys-breath" transform="translate(475,415) rotate(125) scale(1.05)" />
+                <use href="#babys-breath" transform="translate(260,498) rotate(-168) scale(0.95)" />
+                <use href="#babys-breath" transform="translate(345,498) rotate(168) scale(0.95)" />
+
+                <!-- Lilies (Corners) -->
+                <use href="#lily" transform="translate(132,165) rotate(-18) scale(0.92)" />
+                <use href="#lily" transform="translate(468,165) rotate(22) scale(0.92)" />
+                <use href="#lily" transform="translate(136,440) rotate(14) scale(0.95)" />
+                <use href="#lily" transform="translate(466,440) rotate(-16) scale(0.95)" />
+
+                <!-- Cornelia Pink Roses (Sides & Clusters) -->
+                <use href="#cornelia-rose" transform="translate(225,112) scale(0.95)" />
+                <use href="#cornelia-rose" transform="translate(375,112) scale(0.95)" />
+                <use href="#cornelia-rose" transform="translate(300,98) scale(0.75)" />
+
+                <use href="#cornelia-rose" transform="translate(98,300) scale(0.95)" />
+                <use href="#cornelia-rose" transform="translate(502,300) scale(0.95)" />
+
+                <use href="#cornelia-rose" transform="translate(215,488) scale(0.95)" />
+                <use href="#cornelia-rose" transform="translate(385,488) scale(0.95)" />
+                <use href="#cornelia-rose" transform="translate(300,502) scale(0.82)" />
+
+                <use href="#cornelia-rose" transform="translate(116,232) scale(0.72)" />
+                <use href="#cornelia-rose" transform="translate(484,232) scale(0.72)" />
+                <use href="#cornelia-rose" transform="translate(116,372) scale(0.72)" />
+                <use href="#cornelia-rose" transform="translate(484,372) scale(0.72)" />
+            </svg>
+
+            <!-- The Keepsake Gift Box -->
+            <div class="gift-box"
+                 id="gift-box"
+                 role="button"
+                 tabindex="0"
+                 aria-label="Open gift box">
+                <!-- Box Lid (swings open in 3D) -->
+                <div class="box-lid" id="box-lid">
+                    <div class="lid-front">
+                        <div class="lid-shimmer"></div>
+                        <div class="corner-accent tl"></div>
+                        <div class="corner-accent tr"></div>
+                        <div class="corner-accent bl"></div>
+                        <div class="corner-accent br"></div>
+                    </div>
+                    <!-- Inside of Lid (visible when opened) -->
+                    <div class="lid-inside">
+                        <div class="lid-ribbon-grid"></div>
+                        <div class="lid-note">
+                            <span class="lid-eyebrow">JUST FOR YOU</span>
+                            <span class="lid-title" id="box-lid-title">Sweet Notes</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Box Interior Base -->
+                <div class="box-base">
+                    <div class="box-inner-rim">
+                        <p class="inside-label">Read me</p>
+                        <!-- Mini Envelope Peeking Inside the Open Box -->
+                        <button type="button"
+                                class="mini-envelope"
+                                id="mini-envelope"
+                                aria-label="Pick up the letter">
+                            <span class="mini-flap"></span>
+                            <span class="mini-seal">🍓</span>
+                            <span class="mini-prompt">Tap to open</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Satin Ribbon & Bow (unties when clicked) -->
+                <div class="ribbon-wrap" id="ribbon-wrap">
+                    <div class="ribbon-v"></div>
+                    <div class="ribbon-h"></div>
+
+                    <!-- Plush Satin Bow SVG -->
+                    <svg class="satin-bow"
+                         viewBox="0 0 220 175"
+                         fill="none"
+                         xmlns="http://www.w3.org/2000/svg"
+                         aria-hidden="true">
+                        <defs>
+                            <!-- Soft Drop Shadow -->
+                            <filter id="bowShadow" x="-15%" y="-15%" width="130%" height="135%">
+                                <feDropShadow dx="0" dy="5" stdDeviation="4" flood-color="#b84a74" flood-opacity="0.28" />
+                            </filter>
+
+                            <!-- Left Loop Satin Gradient -->
+                            <linearGradient id="loopLeftGrad" x1="0%" y1="45%" x2="100%" y2="55%">
+                                <stop offset="0%" stop-color="#f79bbb" />
+                                <stop offset="18%" stop-color="#ffdce9" />
+                                <stop offset="48%" stop-color="#f48fb3" />
+                                <stop offset="85%" stop-color="#d9658f" />
+                                <stop offset="100%" stop-color="#b94873" />
+                            </linearGradient>
+
+                            <!-- Right Loop Satin Gradient -->
+                            <linearGradient id="loopRightGrad" x1="100%" y1="45%" x2="0%" y2="55%">
+                                <stop offset="0%" stop-color="#f79bbb" />
+                                <stop offset="18%" stop-color="#ffdce9" />
+                                <stop offset="48%" stop-color="#f48fb3" />
+                                <stop offset="85%" stop-color="#d9658f" />
+                                <stop offset="100%" stop-color="#b94873" />
+                            </linearGradient>
+
+                            <!-- Left Tail Satin Gradient -->
+                            <linearGradient id="tailLeftGrad" x1="75%" y1="0%" x2="20%" y2="100%">
+                                <stop offset="0%" stop-color="#bf4d77" />
+                                <stop offset="28%" stop-color="#ec83a9" />
+                                <stop offset="68%" stop-color="#ffd7e6" />
+                                <stop offset="100%" stop-color="#e879a1" />
+                            </linearGradient>
+
+                            <!-- Right Tail Satin Gradient -->
+                            <linearGradient id="tailRightGrad" x1="25%" y1="0%" x2="80%" y2="100%">
+                                <stop offset="0%" stop-color="#bf4d77" />
+                                <stop offset="28%" stop-color="#ec83a9" />
+                                <stop offset="68%" stop-color="#ffd7e6" />
+                                <stop offset="100%" stop-color="#e879a1" />
+                            </linearGradient>
+
+                            <!-- Center Knot Satin Gradient -->
+                            <linearGradient id="knotGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" stop-color="#f7a4c2" />
+                                <stop offset="28%" stop-color="#ffe4ee" />
+                                <stop offset="62%" stop-color="#ee84aa" />
+                                <stop offset="100%" stop-color="#c4507b" />
+                            </linearGradient>
+                        </defs>
+
+                        <g filter="url(#bowShadow)">
+                            <!-- Sweeping Ribbon Tails -->
+                            <path d="M108,66 C88,76 56,96 40,128 L72,164 C96,138 108,106 108,70 Z"
+                                  fill="url(#tailLeftGrad)" />
+                            <path d="M112,66 C132,76 164,96 180,128 L148,164 C124,138 112,106 112,70 Z"
+                                  fill="url(#tailRightGrad)" />
+
+                            <!-- Full Rounded Loops -->
+                            <path d="M100,44 C76,16 36,12 18,22 C8,40 8,74 20,90 C42,98 78,88 100,72 Z"
+                                  fill="url(#loopLeftGrad)" />
+                            <path d="M120,44 C144,16 184,12 202,22 C212,40 212,74 200,90 C178,98 142,88 120,72 Z"
+                                  fill="url(#loopRightGrad)" />
+
+                            <!-- Soft Satin Sheen Highlights on Loops -->
+                            <path d="M24,30 C38,24 58,28 74,40 C56,36 38,38 24,52 Z"
+                                  fill="#ffffff"
+                                  opacity="0.32" />
+                            <path d="M196,30 C182,24 162,28 146,40 C164,36 182,38 196,52 Z"
+                                  fill="#ffffff"
+                                  opacity="0.32" />
+
+                            <!-- Gathered Fabric Creases Near Knot -->
+                            <g stroke="#a83b65" stroke-width="1.8" stroke-linecap="round" opacity="0.45">
+                                <path d="M95,50 Q74,44 58,38" />
+                                <path d="M94,58 Q72,58 54,58" />
+                                <path d="M95,66 Q74,71 60,76" />
+                                <path d="M125,50 Q146,44 162,38" />
+                                <path d="M126,58 Q148,58 166,58" />
+                                <path d="M125,66 Q146,71 160,76" />
+                            </g>
+
+                            <!-- Plump Center Knot -->
+                            <rect x="93"
+                                  y="41"
+                                  width="34"
+                                  height="34"
+                                  rx="9"
+                                  fill="url(#knotGrad)"
+                                  stroke="#d96a93"
+                                  stroke-width="0.8" />
+                        </g>
+                    </svg>
+
+                    <div class="gift-tag">
+                        <span>For You 🍓</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Button to close box again when open -->
+        <button type="button" id="close-box-btn" class="ghost-btn hidden">
+            Tie the ribbon back
+        </button>
+    </main>
+
+    <!-- Envelope Modal (Step 2: Tap wax seal to open) -->
+    <div class="overlay hidden" id="envelope-overlay" aria-hidden="true">
+        <div class="envelope-stage">
+            <h2 class="envelope-heading" id="envelope-heading">open when you need a smile</h2>
+
+            <div class="envelope"
+                 id="envelope"
+                 role="button"
+                 tabindex="0"
+                 aria-label="Break wax seal to open letter">
+                <div class="envelope-back"></div>
+                <!-- Rising Letter Preview -->
+                <div class="envelope-letter-peek">
+                    <div class="peek-lines"></div>
+                </div>
+                <!-- Envelope Pocket -->
+                <div class="envelope-front"></div>
+                <!-- Top Triangular Flap (3D flip) -->
+                <div class="envelope-flap">
+                    <div class="flap-outer"></div>
+                    <div class="flap-inner"></div>
+                </div>
+                <!-- Wax Seal -->
+                <div class="wax-seal" id="wax-seal">
+                    <span class="seal-icon">🍓</span>
+                </div>
+            </div>
+
+            <p class="seal-hint" id="seal-hint">Tap the wax seal to break it</p>
+        </div>
+    </div>
+
+    <!-- Opened Letter Modal (Step 3: Unfolded Stationery with Images & Text) -->
+    <div class="overlay hidden" id="letter-overlay" aria-hidden="true">
+        <article class="letter-paper" id="letter-paper">
+            <div class="letter-badge">🍓</div>
+            <h1 class="letter-title" id="letter-title"></h1>
+
+            <!-- Polaroid Photos Row (populated from script.js) -->
+            <div class="polaroid-gallery" id="polaroid-gallery"></div>
+
+            <!-- Handwritten Paragraphs (populated from script.js) -->
+            <div class="letter-body" id="letter-body"></div>
+
+            <div class="letter-footer">
+                <button type="button" class="tuck-btn" id="tuck-btn">
+                    <span>✉️</span> Tuck it back in the box
+                </button>
+            </div>
+        </article>
+    </div>
+
+    <!-- Polaroid Zoom Lightbox -->
+    <div class="overlay hidden" id="lightbox-overlay" aria-hidden="true">
+        <div class="lightbox-card">
+            <div class="lightbox-frame">
+                <img id="lightbox-img" src="" alt="" />
+            </div>
+            <p class="lightbox-caption" id="lightbox-caption"></p>
+            <button type="button" class="close-lightbox-btn" id="close-lightbox-btn">
+                Close
+            </button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

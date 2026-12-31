@@ -1,0 +1,830 @@
+:root {
+	--pink-bg-1: #fff5f8;
+	--pink-bg-2: #ffe3ee;
+	--pink-bg-3: #ffd0e2;
+	--pink-box-light: #ffc8dd;
+	--pink-box-mid: #f7a8c8;
+	--pink-box-deep: #e37ba5;
+	--ribbon-color: #ff6f9c;
+	--ribbon-dark: #d94c7a;
+	--berry-red: #e84a6f;
+	--paper-cream: #fffdfd;
+	--ink-color: #5c3a47;
+	--ink-soft: #8f6273;
+	--shadow-pink: rgba(214, 96, 141, 0.24);
+}
+
+* {
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0;
+}
+
+body {
+	min-height: 100vh;
+	font-family: "Quicksand", sans-serif;
+	color: var(--ink-color);
+	background: radial-gradient(circle at 50% 35%, var(--pink-bg-1) 0%, var(--pink-bg-2) 55%, var(--pink-bg-3) 100%);
+	overflow-x: hidden;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+/* =========================================
+   Sprinkled Strawberries Background
+   ========================================= */
+.strawberry-field {
+	position: fixed;
+	inset: 0;
+	pointer-events: none;
+	overflow: hidden;
+	z-index: 0;
+}
+
+.strawberry-sprinkle {
+	position: absolute;
+	opacity: 0.72;
+	filter: drop-shadow(0 4px 6px rgba(224, 92, 130, 0.16));
+	animation: floatBerry var(--dur, 7s) ease-in-out infinite alternate;
+}
+
+@keyframes floatBerry {
+	0% {
+		transform: translateY(0) rotate(var(--rot, 0deg)) scale(1);
+	}
+
+	100% {
+		transform: translateY(-10px) rotate(calc(var(--rot, 0deg) + 9deg)) scale(1.04);
+	}
+}
+
+/* =========================================
+   Main Stage & Floral Wreath
+   ========================================= */
+.stage {
+	position: relative;
+	z-index: 2;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	padding: 2rem 1rem;
+	width: 100%;
+	min-height: 100vh;
+}
+
+.stage-hint {
+	font-family: "Caveat", cursive;
+	font-size: 1.55rem;
+	color: var(--ink-soft);
+	margin-bottom: 0.75rem;
+	text-align: center;
+	transition: opacity 0.35s ease;
+}
+
+.box-wrapper {
+	position: relative;
+	width: min(500px, 92vw);
+	height: min(500px, 92vw);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	perspective: 1200px;
+}
+
+.floral-wreath {
+	position: absolute;
+	inset: -6%;
+	width: 112%;
+	height: 112%;
+	pointer-events: none;
+	filter: drop-shadow(0 10px 18px rgba(210, 108, 146, 0.16));
+	animation: gentleSway 8s ease-in-out infinite alternate;
+}
+
+@keyframes gentleSway {
+	0% {
+		transform: rotate(-1.2deg) scale(1);
+	}
+
+	100% {
+		transform: rotate(1.2deg) scale(1.015);
+	}
+}
+
+/* =========================================
+   3D Baby Pink Gift Box
+   ========================================= */
+.gift-box {
+	position: relative;
+	width: 240px;
+	height: 220px;
+	cursor: pointer;
+	transform-style: preserve-3d;
+	transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+	outline: none;
+}
+
+	.gift-box:hover:not(.is-open) {
+		transform: translateY(-6px) scale(1.02);
+	}
+
+	.gift-box.is-open {
+		cursor: default;
+		transform: translateY(72px);
+	}
+
+/* Box Base (Interior) */
+.box-base {
+	position: absolute;
+	inset: 0;
+	border-radius: 18px;
+	background: linear-gradient(145deg, var(--pink-box-mid), var(--pink-box-deep));
+	padding: 12px;
+	box-shadow: 0 22px 40px var(--shadow-pink), inset 0 2px 6px rgba(255, 255, 255, 0.55);
+}
+
+.box-inner-rim {
+	width: 100%;
+	height: 100%;
+	border-radius: 12px;
+	background: linear-gradient(180deg, #fff6f9 0%, #ffe6f0 100%);
+	border: 2px dashed rgba(232, 122, 162, 0.4);
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	padding: 12px;
+}
+
+.inside-label {
+	font-family: "Caveat", cursive;
+	font-size: 1.35rem;
+	color: var(--ribbon-dark);
+	opacity: 0;
+	transform: translateY(8px);
+	transition: all 0.5s ease 0.35s;
+}
+
+.gift-box.is-open .inside-label {
+	opacity: 1;
+	transform: translateY(0);
+}
+
+/* Mini Envelope Inside Box */
+.mini-envelope {
+	position: relative;
+	width: 170px;
+	height: 112px;
+	border: 1.5px solid #f4bfd3;
+	border-radius: 10px;
+	background: #ffffff;
+	box-shadow: 0 8px 18px rgba(214, 96, 141, 0.18);
+	cursor: pointer;
+	overflow: hidden;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: flex-end;
+	padding-bottom: 10px;
+	opacity: 0;
+	transform: translateY(16px) scale(0.94);
+	pointer-events: none;
+	transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.4s, opacity 0.45s ease 0.4s, box-shadow 0.25s ease;
+}
+
+.gift-box.is-open .mini-envelope {
+	opacity: 1;
+	transform: translateY(0) scale(1);
+	pointer-events: auto;
+}
+
+	.gift-box.is-open .mini-envelope:hover {
+		transform: translateY(-6px) scale(1.03);
+		box-shadow: 0 14px 24px rgba(214, 96, 141, 0.28);
+	}
+
+.mini-flap {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 62%;
+	background: linear-gradient(180deg, #ffeaf2, #ffdbe9);
+	clip-path: polygon(0 0, 100% 0, 50% 100%);
+	border-bottom: 1px solid #f3c2d5;
+}
+
+.mini-seal {
+	position: relative;
+	z-index: 2;
+	width: 30px;
+	height: 30px;
+	border-radius: 50%;
+	background: radial-gradient(circle at 35% 30%, #ff7da3, #d94670);
+	display: grid;
+	place-items: center;
+	font-size: 0.9rem;
+	box-shadow: 0 3px 8px rgba(217, 70, 112, 0.35);
+	margin-bottom: 6px;
+}
+
+.mini-prompt {
+	font-family: "Quicksand", sans-serif;
+	font-size: 0.72rem;
+	font-weight: 600;
+	color: var(--ink-soft);
+	letter-spacing: 0.03em;
+}
+
+/* Box Lid (3D Hinge at Top) */
+.box-lid {
+	position: absolute;
+	inset: -4px;
+	transform-origin: top center;
+	transform-style: preserve-3d;
+	transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+	z-index: 4;
+}
+
+.gift-box.is-open .box-lid {
+	transform: rotateX(155deg);
+}
+
+.lid-front,
+.lid-inside {
+	position: absolute;
+	inset: 0;
+	border-radius: 20px;
+	backface-visibility: hidden;
+}
+
+.lid-front {
+	background: linear-gradient(145deg, #ffd8e8 0%, #fcb6d2 55%, #f294bb 100%);
+	border: 2px solid rgba(255, 255, 255, 0.75);
+	box-shadow: 0 18px 34px var(--shadow-pink), inset 0 4px 10px rgba(255, 255, 255, 0.65);
+	overflow: hidden;
+}
+
+.lid-shimmer {
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(120deg, transparent 20%, rgba(255, 255, 255, 0.35) 50%, transparent 80%);
+}
+
+.corner-accent {
+	position: absolute;
+	width: 18px;
+	height: 18px;
+	border: 2.5px solid rgba(255, 245, 249, 0.85);
+}
+
+	.corner-accent.tl {
+		top: 10px;
+		left: 10px;
+		border-right: none;
+		border-bottom: none;
+		border-radius: 6px 0 0 0;
+	}
+
+	.corner-accent.tr {
+		top: 10px;
+		right: 10px;
+		border-left: none;
+		border-bottom: none;
+		border-radius: 0 6px 0 0;
+	}
+
+	.corner-accent.bl {
+		bottom: 10px;
+		left: 10px;
+		border-right: none;
+		border-top: none;
+		border-radius: 0 0 0 6px;
+	}
+
+	.corner-accent.br {
+		bottom: 10px;
+		right: 10px;
+		border-left: none;
+		border-top: none;
+		border-radius: 0 0 6px 0;
+	}
+
+/* Inside of Lid (Criss-Cross Ribbon Pattern like video) */
+.lid-inside {
+	transform: rotateX(180deg);
+	background: linear-gradient(180deg, #ffe7f0, #ffd4e5);
+	border: 6px solid #f7a8c8;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	overflow: hidden;
+}
+
+.lid-ribbon-grid {
+	position: absolute;
+	inset: 0;
+	background-image: repeating-linear-gradient(45deg, transparent 0 26px, rgba(255, 111, 156, 0.22) 26px 30px), repeating-linear-gradient(-45deg, transparent 0 26px, rgba(255, 111, 156, 0.22) 26px 30px);
+}
+
+.lid-note {
+	position: relative;
+	z-index: 2;
+	background: rgba(255, 255, 255, 0.88);
+	padding: 10px 18px;
+	border-radius: 12px;
+	text-align: center;
+	box-shadow: 0 4px 12px rgba(214, 96, 141, 0.14);
+}
+
+.lid-eyebrow {
+	display: block;
+	font-size: 0.65rem;
+	letter-spacing: 0.18em;
+	color: var(--ribbon-dark);
+	font-weight: 600;
+}
+
+.lid-title {
+	display: block;
+	font-family: "Cormorant Garamond", serif;
+	font-style: italic;
+	font-size: 1.45rem;
+	color: var(--ink-color);
+	margin-top: 2px;
+}
+
+/* =========================================
+   Satin Ribbon & Bow
+   ========================================= */
+.ribbon-wrap {
+	position: absolute;
+	inset: -4px;
+	z-index: 6;
+	pointer-events: none;
+	transition: transform 0.65s cubic-bezier(0.55, 0.06, 0.68, 0.19), opacity 0.55s ease;
+}
+
+	.ribbon-wrap.untying {
+		transform: translateY(150px) scale(0.75) rotate(10deg);
+		opacity: 0;
+	}
+
+.ribbon-v {
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	left: 50%;
+	width: 28px;
+	transform: translateX(-50%);
+	background: linear-gradient( 90deg, #d46992 0%, #f6a4c2 22%, #ffe3ee 50%, #f395b8 78%, #cf608a 100% );
+	box-shadow: 0 2px 8px rgba(196, 80, 123, 0.22);
+}
+
+.ribbon-h {
+	position: absolute;
+	left: 0;
+	right: 0;
+	top: 44%;
+	height: 28px;
+	transform: translateY(-50%);
+	background: linear-gradient( 180deg, #d46992 0%, #f6a4c2 22%, #ffe3ee 50%, #f395b8 78%, #cf608a 100% );
+	box-shadow: 0 2px 8px rgba(196, 80, 123, 0.22);
+}
+
+.satin-bow {
+	position: absolute;
+	top: 52%;
+	left: 50%;
+	width: 172px;
+	height: auto;
+	transform: translate(-50%, -50%);
+	z-index: 3;
+}
+
+.gift-tag {
+	position: absolute;
+	top: 54%;
+	left: 62%;
+	z-index: 2;
+	background: #fffafc;
+	border: 1.5px solid #f0b6cc;
+	border-radius: 6px;
+	padding: 5px 12px;
+	font-family: "Caveat", cursive;
+	font-size: 1.05rem;
+	color: var(--ink-color);
+	transform: rotate(16deg);
+	box-shadow: 0 5px 12px rgba(204, 88, 130, 0.2);
+}
+
+.ghost-btn {
+	margin-top: 5.5rem;
+	background: rgba(255, 255, 255, 0.72);
+	border: 1.5px solid #f2b3cb;
+	color: var(--ink-color);
+	font-family: "Quicksand", sans-serif;
+	font-size: 0.9rem;
+	font-weight: 600;
+	padding: 0.55rem 1.25rem;
+	border-radius: 999px;
+	cursor: pointer;
+	backdrop-filter: blur(6px);
+	transition: all 0.25s ease;
+}
+
+	.ghost-btn:hover {
+		background: #ffffff;
+		transform: translateY(-2px);
+		box-shadow: 0 6px 14px var(--shadow-pink);
+	}
+
+/* =========================================
+   Overlays (Envelope, Letter, Lightbox)
+   ========================================= */
+.overlay {
+	position: fixed;
+	inset: 0;
+	z-index: 20;
+	background: rgba(255, 232, 241, 0.68);
+	backdrop-filter: blur(10px);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 1.25rem;
+	opacity: 1;
+	transition: opacity 0.4s ease;
+}
+
+	.overlay.hidden {
+		opacity: 0;
+		pointer-events: none;
+	}
+
+.hidden {
+	display: none !important;
+}
+
+/* =========================================
+   Envelope Opening Animation
+   ========================================= */
+.envelope-stage {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 1.25rem;
+}
+
+.envelope-heading {
+	font-family: "Caveat", cursive;
+	font-size: 2rem;
+	font-weight: 600;
+	color: var(--ink-color);
+	text-align: center;
+}
+
+.envelope {
+	position: relative;
+	width: min(350px, 86vw);
+	height: 230px;
+	cursor: pointer;
+	perspective: 1000px;
+	filter: drop-shadow(0 20px 34px rgba(204, 88, 130, 0.26));
+	transition: transform 0.35s ease;
+}
+
+	.envelope:hover:not(.is-opening) {
+		transform: translateY(-4px) scale(1.015);
+	}
+
+.envelope-back {
+	position: absolute;
+	inset: 0;
+	background: #ffe8f1;
+	border-radius: 12px;
+	border: 1.5px solid #f4bfd3;
+}
+
+.envelope-letter-peek {
+	position: absolute;
+	left: 16px;
+	right: 16px;
+	top: 16px;
+	bottom: 16px;
+	background: var(--paper-cream);
+	border-radius: 8px;
+	border: 1px solid #f7d5e2;
+	box-shadow: 0 4px 12px rgba(180, 90, 120, 0.12);
+	transform: translateY(0);
+	transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.45s;
+	z-index: 2;
+	padding: 20px;
+}
+
+.peek-lines {
+	width: 100%;
+	height: 100%;
+	background: repeating-linear-gradient( to bottom, transparent 0 22px, rgba(244, 180, 204, 0.45) 22px 23px );
+}
+
+.envelope.is-opening .envelope-letter-peek {
+	transform: translateY(-115px);
+}
+
+.envelope-front {
+	position: absolute;
+	inset: 0;
+	z-index: 3;
+	border-radius: 12px;
+	background: linear-gradient(148deg, #fff8fb 50%, transparent 50.3%) left bottom / 51% 100% no-repeat, linear-gradient(-148deg, #fff8fb 50%, transparent 50.3%) right bottom / 51% 100% no-repeat, linear-gradient(to top, #fff1f6 52%, transparent 52%);
+	border: 1.5px solid #f4bfd3;
+	pointer-events: none;
+}
+
+/* 3D Envelope Flap */
+.envelope-flap {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 58%;
+	transform-origin: top center;
+	transform-style: preserve-3d;
+	transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.15s;
+	z-index: 4;
+}
+
+.envelope.is-opening .envelope-flap {
+	transform: rotateX(180deg);
+	z-index: 1;
+}
+
+.flap-outer,
+.flap-inner {
+	position: absolute;
+	inset: 0;
+	clip-path: polygon(0 0, 100% 0, 50% 100%);
+	backface-visibility: hidden;
+}
+
+.flap-outer {
+	background: linear-gradient(180deg, #ffffff 0%, #ffeef4 100%);
+	filter: drop-shadow(0 3px 4px rgba(214, 96, 141, 0.14));
+}
+
+/* Pink Striped Lining inside the Flap */
+.flap-inner {
+	transform: rotateX(180deg);
+	background: repeating-linear-gradient( -45deg, #ff9ebb 0 8px, #ffe3ee 8px 16px );
+}
+
+/* Strawberry Wax Seal */
+.wax-seal {
+	position: absolute;
+	top: 52%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+	width: 58px;
+	height: 58px;
+	border-radius: 50%;
+	background: radial-gradient(circle at 35% 30%, #ff85ab 0%, #e44f79 65%, #b82f57 100%);
+	box-shadow: 0 6px 16px rgba(184, 47, 87, 0.4), inset 0 2px 5px rgba(255, 210, 224, 0.65);
+	display: grid;
+	place-items: center;
+	z-index: 5;
+	transition: transform 0.35s ease, opacity 0.35s ease;
+}
+
+.seal-icon {
+	font-size: 1.5rem;
+	filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.2));
+}
+
+.wax-seal.broken {
+	transform: translate(-50%, -50%) scale(1.35) rotate(18deg);
+	opacity: 0;
+}
+
+.seal-hint {
+	font-size: 0.92rem;
+	color: var(--ink-soft);
+	font-weight: 500;
+}
+
+/* =========================================
+   Opened Stationery Letter Card
+   ========================================= */
+.letter-paper {
+	position: relative;
+	width: min(520px, 94vw);
+	max-height: 88vh;
+	overflow-y: auto;
+	background: var(--paper-cream);
+	border-radius: 22px;
+	border: 2px solid #f9cada;
+	padding: 2rem 2rem 1.75rem;
+	box-shadow: 0 24px 60px rgba(204, 88, 130, 0.26), inset 0 0 0 6px #fff3f8;
+	animation: unfoldLetter 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes unfoldLetter {
+	0% {
+		opacity: 0;
+		transform: translateY(45px) scale(0.9);
+	}
+
+	100% {
+		opacity: 1;
+		transform: translateY(0) scale(1);
+	}
+}
+
+.letter-badge {
+	width: 44px;
+	height: 44px;
+	margin: 0 auto 0.6rem;
+	border-radius: 50%;
+	background: #ffe6f0;
+	border: 1.5px solid #f7bdd3;
+	display: grid;
+	place-items: center;
+	font-size: 1.35rem;
+}
+
+.letter-title {
+	font-family: "Caveat", cursive;
+	font-size: 2.2rem;
+	font-weight: 700;
+	text-align: center;
+	color: var(--ink-color);
+	margin-bottom: 1.25rem;
+}
+
+/* Polaroid Photos Row */
+.polaroid-gallery {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 1rem;
+	margin-bottom: 1.5rem;
+}
+
+.polaroid {
+	width: 175px;
+	background: #ffffff;
+	padding: 9px 9px 26px;
+	border-radius: 6px;
+	border: 1px solid #f7d6e3;
+	box-shadow: 0 8px 20px rgba(204, 88, 130, 0.16);
+	cursor: pointer;
+	transform: rotate(var(--tilt, -2deg));
+	transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+}
+
+	.polaroid:hover {
+		transform: rotate(0deg) translateY(-6px) scale(1.04);
+		box-shadow: 0 14px 28px rgba(204, 88, 130, 0.26);
+		z-index: 3;
+	}
+
+	.polaroid img {
+		width: 100%;
+		height: 145px;
+		object-fit: cover;
+		border-radius: 3px;
+		display: block;
+		background: #ffe8f1;
+	}
+
+.polaroid-caption {
+	font-family: "Caveat", cursive;
+	font-size: 1.05rem;
+	text-align: center;
+	color: var(--ink-soft);
+	margin-top: 7px;
+}
+
+/* Lined Paper Paragraphs */
+.letter-body {
+	font-family: "Caveat", cursive;
+	font-size: 1.48rem;
+	line-height: 2.15rem;
+	color: var(--ink-color);
+	background: repeating-linear-gradient( to bottom, transparent 0 calc(2.15rem - 1px), rgba(244, 182, 206, 0.45) calc(2.15rem - 1px) 2.15rem );
+	padding: 0.2rem 0.4rem 0.6rem;
+}
+
+	.letter-body p {
+		margin-bottom: 1.1rem;
+	}
+
+		.letter-body p:last-child {
+			margin-bottom: 0;
+		}
+
+.letter-footer {
+	display: flex;
+	justify-content: center;
+	margin-top: 1.6rem;
+}
+
+.tuck-btn {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5rem;
+	background: linear-gradient(135deg, #ffe2ee, #ffd0e2);
+	border: 1.5px solid #f1a8c4;
+	color: var(--ink-color);
+	font-family: "Quicksand", sans-serif;
+	font-size: 0.95rem;
+	font-weight: 600;
+	padding: 0.65rem 1.45rem;
+	border-radius: 999px;
+	cursor: pointer;
+	box-shadow: 0 6px 16px rgba(214, 96, 141, 0.16);
+	transition: all 0.25s ease;
+}
+
+	.tuck-btn:hover {
+		transform: translateY(-2px);
+		background: linear-gradient(135deg, #ffd4e6, #ffc0da);
+		box-shadow: 0 10px 20px rgba(214, 96, 141, 0.24);
+	}
+
+/* =========================================
+   Polaroid Zoom Lightbox
+   ========================================= */
+#lightbox-overlay {
+	z-index: 30;
+	background: rgba(92, 58, 71, 0.52);
+}
+
+.lightbox-card {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 0.85rem;
+	animation: unfoldLetter 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.lightbox-frame {
+	background: #ffffff;
+	padding: 14px 14px 36px;
+	border-radius: 10px;
+	box-shadow: 0 24px 50px rgba(0, 0, 0, 0.28);
+	max-width: min(420px, 88vw);
+}
+
+	.lightbox-frame img {
+		display: block;
+		width: 100%;
+		max-height: 60vh;
+		object-fit: cover;
+		border-radius: 4px;
+	}
+
+.lightbox-caption {
+	font-family: "Caveat", cursive;
+	font-size: 1.55rem;
+	color: #ffffff;
+	text-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+
+.close-lightbox-btn {
+	background: #ffffff;
+	color: var(--ink-color);
+	border: none;
+	font-family: "Quicksand", sans-serif;
+	font-weight: 600;
+	padding: 0.55rem 1.5rem;
+	border-radius: 999px;
+	cursor: pointer;
+	box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+	transition: transform 0.2s ease;
+}
+
+	.close-lightbox-btn:hover {
+		transform: scale(1.05);
+	}
+
+@media (max-width: 480px) {
+	.gift-box {
+		width: 210px;
+		height: 195px;
+	}
+
+	.letter-paper {
+		padding: 1.5rem 1.25rem;
+	}
+
+	.polaroid {
+		width: 145px;
+	}
+
+		.polaroid img {
+			height: 120px;
+		}
+}
